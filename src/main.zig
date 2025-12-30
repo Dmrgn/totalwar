@@ -8,8 +8,12 @@ const zgui = jok.vendor.zgui;
 const zmath = jok.vendor.zmath;
 const zmesh = jok.vendor.zmesh;
 
+const Terrain = @import("terrain.zig").Terrain;
 const sky = @import("sky.zig");
-const terrain = @import("terrain.zig");
+
+pub const jok_window_size = jok.config.WindowSize{
+    .custom = .{ .width = 1920, .height = 1080 },
+};
 
 var batchpool: j3d.BatchPool(64, false) = undefined;
 var camera: j3d.Camera = undefined;
@@ -28,6 +32,7 @@ var texcoords = [_][2]f32{
 
 var light_pos1: [3]f32 = undefined;
 var light_pos2: [3]f32 = undefined;
+var terrain: Terrain = undefined;
 
 pub fn init(ctx: jok.Context) !void {
     std.log.info("game init", .{});
@@ -59,7 +64,7 @@ pub fn init(ctx: jok.Context) !void {
         .static,
         false,
     );
-    try terrain.initTerrain(ctx);
+    terrain = try .init(ctx);
     try sky.initSky(ctx);
 }
 
@@ -110,6 +115,9 @@ pub fn update(ctx: jok.Context) !void {
     if (kbd.isPressed(.d)) {
         camera.moveBy(.right, distance);
     }
+
+    // update dynamic terrain mesh
+    try terrain.updateChunks(ctx, @Vector(3, f32){ camera.position[0], camera.position[2], camera.position[1] });
 }
 
 pub fn draw(ctx: jok.Context) !void {
@@ -137,10 +145,10 @@ pub fn draw(ctx: jok.Context) !void {
     lighting_opt.lights_num = 1;
     lighting_opt.lights[0] = .{
         .point = .{
-            .position = zmath.f32x4(40, 80, 0, 1),
+            .position = zmath.f32x4(40, 120, 0, 1),
             .diffuse = zmath.f32x4(1.0, 1.0, 0.7, 1),
             .attenuation_linear = 0.0001,
-            .attenuation_quadratic = 0.0001,
+            .attenuation_quadratic = 0.00001,
         },
     };
     // lighting_opt.lights[1] = .{

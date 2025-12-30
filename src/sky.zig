@@ -14,37 +14,37 @@ var skybox_tint_color: jok.ColorF = .white;
 pub fn initSky(ctx: jok.Context) !void {
     skybox_textures[0] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_0.png",
+        "images/skybox/cubemap_10.png",
         .static,
         true,
     );
     skybox_textures[1] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_1.png",
+        "images/skybox/cubemap_11.png",
         .static,
         true,
     );
     skybox_textures[2] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_2.png",
+        "images/skybox/cubemap_12.png",
         .static,
         true,
     );
     skybox_textures[3] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_3.png",
+        "images/skybox/cubemap_13.png",
         .static,
         true,
     );
     skybox_textures[4] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_4.png",
+        "images/skybox/cubemap_14.png",
         .static,
         true,
     );
     skybox_textures[5] = try ctx.renderer().createTextureFromFile(
         ctx.allocator(),
-        "images/skybox/cubemap_5.png",
+        "images/skybox/cubemap_15.png",
         .static,
         true,
     );
