@@ -161,7 +161,7 @@ pub fn draw(ctx: jok.Context) !void {
     // };
 
     try sky.drawSky(b);
-    try terrain.drawTerrain(b, lighting_opt);
+    try terrain.drawTerrain(ctx, b, lighting_opt);
     // try b.shape(
     //     cube,
     //     null,
